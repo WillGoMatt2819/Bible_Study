@@ -1,0 +1,373 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bible Study Hub</title><style>
+:root{--od:#4b5320;--od2:#5e6b2b;--odl:#e3e6d2;--black:#121410;--dark:#1d2218;--tan:#e8dec3;--tan2:#d6c79f;--khaki:#b8a576;--paper:#fbf8ef;--gold:#c9a347;--ink:#1c201a;--warn:#8a5a00;
+--stencil:"Oswald","Bebas Neue","Arial Narrow","Roboto Condensed",Impact,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:17px/1.55 "Segoe UI",system-ui,Arial,sans-serif;
+background:var(--tan) repeating-linear-gradient(45deg,transparent 0 22px,rgba(75,83,32,.035) 22px 44px)}
+header{background:linear-gradient(180deg,var(--black),var(--dark));color:#f3ecd6;padding:18px 28px;display:flex;gap:22px;align-items:center;
+border-bottom:6px solid var(--od);box-shadow:0 4px 0 var(--gold),0 8px 18px rgba(0,0,0,.25);margin-bottom:6px}
+header img{width:96px;height:96px;object-fit:cover;border-radius:6px;border:3px solid var(--gold);box-shadow:0 0 0 3px var(--black)}
+header h1{margin:0;font:700 clamp(28px,4.6vw,44px)/1.05 var(--stencil);text-transform:uppercase;letter-spacing:.07em;color:#f6efd8}
+header small{display:inline-block;margin-top:6px;color:var(--gold);font:700 13px var(--stencil);letter-spacing:.32em}
+header .stars{color:var(--gold);letter-spacing:.4em;font-size:12px;margin-right:6px}
+#hdrMeta{color:#c9c0a3;margin-top:4px}
+.wrap{max-width:1050px;margin:26px auto;padding:0 16px 60px}
+.panel{background:var(--paper);border:1px solid var(--khaki);border-top:7px solid var(--od);border-radius:4px;padding:22px 24px;margin:22px 0;box-shadow:0 3px 0 var(--tan2),0 6px 14px rgba(30,30,20,.12)}
+h2{margin:6px 0 12px;font:700 25px/1.15 var(--stencil);text-transform:uppercase;letter-spacing:.05em;color:var(--black)}
+h3{margin:15px 0 6px;font-family:var(--stencil);letter-spacing:.04em;text-transform:uppercase}
+.muted{color:#4d5444}.tiny{font-size:14px}
+.row{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap}.grow{flex:1;min-width:220px}
+select,input,textarea{font:inherit;padding:11px 12px;border:1px solid #8f8466;border-radius:4px;width:100%;background:#fff;color:var(--ink)}
+select:focus,input:focus,textarea:focus{outline:3px solid var(--gold);outline-offset:1px;border-color:var(--od)}
+textarea{min-height:120px}input[type=checkbox]{width:auto;margin-right:10px;transform:scale(1.3);accent-color:var(--od)}
+button,.btn{background:var(--od);color:#fff;border:2px solid var(--od);border-radius:4px;padding:12px 18px;font:700 15px var(--stencil);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;display:inline-block;transition:background .15s,border-color .15s}
+button:hover:not(:disabled),.btn:hover{background:var(--black);border-color:var(--black)}
+button:focus-visible,.btn:focus-within{outline:3px solid var(--gold);outline-offset:2px}
+button.secondary,.btn.secondary{background:transparent;color:var(--dark);border:2px solid var(--od)}
+button.secondary:hover:not(:disabled),.btn.secondary:hover{background:var(--odl);color:var(--black);border-color:var(--black)}
+button.danger{background:transparent;color:#8b1e1e;border:2px solid #8b1e1e}button.danger:hover{background:#8b1e1e;color:#fff;border-color:#8b1e1e}
+button:disabled{opacity:.45;cursor:not-allowed}
+.pill{background:var(--od);color:#f3ecd6;border-radius:3px;padding:4px 10px;font:700 12px var(--stencil);letter-spacing:.1em;text-transform:uppercase}
+.pill.warn{background:#f3dfae;color:#5c3c00;border:1px solid var(--warn)}
+.notice{padding:12px 14px;background:#f4ecd4;border-left:6px solid var(--gold);border-radius:3px;margin:12px 0}
+.ok{background:var(--odl);border-color:var(--od)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}.cols3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.step{display:inline-block;background:var(--black);color:var(--gold);font:700 13px var(--stencil);letter-spacing:.28em;padding:5px 14px 5px 12px;border-left:5px solid var(--od);clip-path:polygon(0 0,100% 0,92% 100%,0 100%);padding-right:24px}
+details{margin-top:16px;border-top:2px dashed var(--khaki);padding-top:12px}
+summary{cursor:pointer;font-weight:700;color:var(--dark)}summary:hover{color:var(--od)}
+.lesson{background:#fff;border:1px solid #d3c9ad;border-left:6px solid var(--od);border-radius:3px;padding:14px 18px;margin:12px 0}
+.lesson h3{color:var(--od);margin-top:8px}
+label{font-weight:700;display:block;margin:12px 0 5px;color:var(--dark)}label.check{font-weight:500;display:flex;align-items:center;margin:9px 0}
+.actions{display:flex;gap:10px;flex-wrap:wrap}.actions button{flex:1;min-width:150px}
+.actions button:first-child{background:var(--black);border-color:var(--black)}.actions button:first-child:hover{background:var(--od);border-color:var(--od)}
+.status{font-size:14px;color:#4d5444;min-height:1.2em}
+#printRoot{display:none}
+.timing{display:inline-block;background:var(--black);color:var(--gold);padding:3px 9px;border-radius:2px;font:700 12px var(--stencil);letter-spacing:.1em}
+.passage{white-space:pre-wrap;background:#faf6e8;border:1px solid #ddd0ab;border-left:4px solid var(--gold);border-radius:3px;padding:12px 14px;font-family:Georgia,serif}
+.seg{display:inline-flex;border:2px solid var(--od);border-radius:4px;overflow:hidden;margin:4px 0 8px}
+.seg button{border:0;border-radius:0;background:#fff;color:var(--dark);padding:10px 22px}.seg button+button{border-left:2px solid var(--od)}
+.seg button[aria-pressed=true]{background:var(--od);color:#fff}
+.toggle{width:100%;text-align:left;display:flex;justify-content:space-between;align-items:center;margin-top:10px}.toggle .chev{transition:transform .2s}.toggle[aria-expanded=true] .chev{transform:rotate(180deg)}
+.checklist{background:var(--odl);border:1px solid #b9c29a;border-left:6px solid var(--od);border-radius:3px;padding:10px 14px;margin:14px 0}
+.checklist b{font-family:var(--stencil);letter-spacing:.08em;text-transform:uppercase}
+#previewHead{border-bottom:2px solid var(--od);padding-bottom:4px}
+/* print */
+.print-page{font-family:Georgia,serif;font-size:11pt;line-height:1.4;color:#111}
+.print-page h1{font:700 19pt Arial;margin:0 0 8px}.print-page h2{font:700 13pt Arial;margin:12px 0 5px;color:#2f3a14;text-transform:uppercase;letter-spacing:.04em}
+.print-page p{margin:5px 0}.print-page li{margin:5px 0}.print-page .meta{font:9pt Arial;color:#444}.print-page>.meta:first-child{border-bottom:2px solid #4b5320;padding-bottom:4px;margin-bottom:8px;letter-spacing:.06em}
+.print-page .line{border-bottom:1px solid #999;height:28px}.print-page .draft{font:700 9pt Arial;color:#8a5a00;border:1px solid #8a5a00;padding:2px 6px;display:inline-block}
+.print-page .ptext{white-space:pre-wrap;border-left:3px solid #b99a55;padding-left:10px}
+.print-page table{border-collapse:collapse;width:100%;font:11pt Arial}.print-page td,.print-page th{border:1px solid #777;padding:6px}.print-page th{text-align:left;background:#eee}
+.print-page.large{font-size:15pt;line-height:1.45}.print-page.large h1{font-size:24pt}.print-page.large h2{font-size:17pt}.print-page.large .line{height:38px}.print-page.large .meta{font-size:11pt}
+@media(max-width:680px){.cols,.cols3{grid-template-columns:1fr}header img{width:70px;height:70px}.panel{padding:16px}}
+@media(max-width:680px){header{padding:14px;gap:14px}header img{width:64px;height:64px;border-width:2px}header small{letter-spacing:.12em;font-size:11px;white-space:nowrap}header .stars{display:none}#hdrMeta{font-size:12px}
+.wrap{margin:14px auto;padding:0 10px 40px}.panel{padding:16px 14px;margin:16px 0}h2{font-size:21px}
+.row>*{flex:1 1 100%;min-width:0!important}.row>.pill{flex:0 0 auto}.row button,.row .btn{width:100%;text-align:center}
+.seg{display:flex;width:100%}.seg button{flex:1;padding:12px 6px}.actions button{min-width:0;flex:1 1 100%}.nag .actions{width:100%}
+.lesson{padding:12px 12px}}
+[hidden]{display:none!important}
+button,.btn,select,input:not([type=checkbox]){min-height:46px}
+.nag{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;border-left-color:#8b1e1e;background:#f6e6cf}
+.nag .actions button{flex:0 1 auto}
+@media print{@page{size:letter;margin:.55in}body{background:#fff}header,.wrap{display:none!important}#printRoot{display:block!important}
+.print-page{break-after:page;page-break-after:always}.print-page:last-child{break-after:auto;page-break-after:auto}
+.print-page h2{break-after:avoid}.print-page li,.print-page tr{break-inside:avoid}}
+</style></head><body>
+<header role="banner"><img src="data:image/jpeg;base64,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" alt="American flag, cross, saluting service member and open Bible"><div><h1>Bible Study Hub</h1><small><span class="stars">★★★</span>HONOR • COURAGE • COMMITMENT</small><div class="tiny" id="hdrMeta"></div></div></header>
+<main class="wrap">
+<div id="backupNag" class="notice nag" role="status" hidden><div><b>Time for a backup.</b> <span id="backupNagText"></span></div><div class="actions"><button id="nagExport">Export backup now</button><button class="secondary" id="nagLater">Remind me in a week</button></div></div>
+
+<section class="panel"><div class="step">STEP 1</div><h2>Choose Pastor Bill's sermon</h2>
+<p class="muted">Pick a sermon and a study draft appears below. Everything saves automatically on this computer.</p>
+<div class="row"><div class="grow"><label for="sermons">Pathway Church sermons</label><select id="sermons"><option value="">Loading available sermons...</option></select></div>
+<div style="min-width:200px"><label for="filter">Search titles</label><input id="filter" placeholder="Type to filter..."></div>
+<button id="refresh" class="secondary">Refresh</button></div>
+<label class="check"><input type="checkbox" id="hideShorts" checked>Hide short clips (#shorts and very short titles)</label>
+<p id="feedStatus" class="status" aria-live="polite"></p>
+<div class="row"><button id="sourceLink" class="secondary" disabled>Open original sermon</button><span class="pill warn" id="sourceBadge">Source not selected</span></div>
+<details><summary>Feed not loading? Add a sermon by hand</summary>
+<div class="cols"><div><label for="manualTitle">Sermon title</label><input id="manualTitle" placeholder="Exact sermon title"></div><div><label for="manualDate">Sermon date</label><input id="manualDate" type="date"></div></div>
+<label for="manualUrl">Original sermon link (YouTube or Pathway website)</label><input id="manualUrl" placeholder="https://...">
+<p><button id="manualAdd">Add and prepare lesson</button></p></details>
+<details><summary>No sermon this week? Use a standby lesson</summary>
+<p class="muted tiny">Ready-made studies on passages that speak to veterans. Pick one and the passage text loads automatically. Review it like any other lesson.</p>
+<div class="row"><div class="grow"><label for="standbyPick">Standby lesson</label><select id="standbyPick"></select></div><button id="standbyUse">Use this lesson</button></div></details>
+<details><summary>Best results: paste the sermon transcript or your notes</summary>
+<p class="muted tiny">The sermon list only has titles and dates. Pasting a transcript (YouTube: "...more" under the video, then "Show transcript") or your own notes lets the app pull out Scripture references and key lines. You still review them before printing.</p>
+<textarea id="transcript" placeholder="Paste sermon transcript or detailed notes..."></textarea>
+<div class="row"><button id="applyTranscript">Build from this text</button><button class="secondary" id="clearTranscript">Clear</button></div>
+<p id="transcriptStatus" class="status"></p></details>
+</section>
+
+<section class="panel"><div class="step">STEP 2</div><h2>Review and adjust the <span id="durTitle">45</span>-minute study</h2>
+<div id="lessonStatus" class="notice">Choose a sermon above to prepare a study.</div>
+<div id="lessonTools" hidden><label style="margin-bottom:2px">Session length</label>
+<div class="seg" role="group" aria-label="Session length"><button type="button" data-dur="30">30 min</button><button type="button" data-dur="45">45 min</button><button type="button" data-dur="60">60 min</button></div>
+<button type="button" id="editToggle" class="toggle secondary" aria-expanded="false" aria-controls="editor"><span>Review and adjust lesson content</span><span class="chev">▾</span></button></div>
+<div id="editor" hidden>
+<div class="cols"><div><label for="scripture">Main Scripture references</label><input id="scripture" placeholder="e.g., John 15:12-17; Psalm 23"></div>
+<div><label for="translation">Bible translation for printed text</label><select id="translation"><option value="web">World English Bible (WEB, modern)</option><option value="kjv">King James Version (KJV)</option><option value="custom">Other (paste text myself)</option></select></div></div>
+<div class="row" style="margin-top:8px"><button id="fetchPassage" class="secondary">Get passage text</button><span id="passageStatus" class="status"></span></div>
+<label for="passage">Passage text to print on handouts (so residents without a Bible can follow along)</label>
+<textarea id="passage" placeholder="Click 'Get passage text' or paste the passage here. Leave blank to print the reference only."></textarea>
+<label for="takeaway">Main takeaway (one or two sentences)</label><textarea id="takeaway" style="min-height:70px"></textarea>
+<label for="notes">Teaching notes (instructor guide only)</label><textarea id="notes"></textarea>
+<label for="questions">Discussion questions (one per line, 5 works best)</label><textarea id="questions"></textarea>
+<label for="prayer">Closing prayer</label><textarea id="prayer" style="min-height:80px"></textarea>
+<div class="checklist"><b>Before printing</b>
+<label class="check"><input type="checkbox" id="chkSermon"><span id="chkSermonText">I listened to or read the original sermon</span></label>
+<label class="check"><input type="checkbox" id="chkScripture">I checked the Scripture references and passage text</label>
+<p class="tiny muted" style="margin:4px 0 0">Until both are checked, printed pages carry a small "DRAFT" mark.</p></div>
+</div>
+<h3 id="previewHead" hidden>Preview</h3><div id="lessonPreview"></div>
+</section>
+
+<section class="panel"><div class="step">STEP 3</div><h2>Print and go</h2>
+<div class="cols3"><div><label for="instructorCount">Instructor copies</label><input id="instructorCount" type="number" min="0" max="10" value="1"></div>
+<div><label for="studentCount">Student copies</label><input id="studentCount" type="number" min="0" max="40" value="20"></div>
+<div><label for="studyDate">Study date (saved with lesson)</label><input id="studyDate" type="date"></div></div>
+<label class="check"><input id="largePrint" type="checkbox" checked>Large print student handouts (15 pt, easier to read)</label>
+<label class="check"><input id="largeInstructor" type="checkbox">Large print instructor guide</label>
+<label class="check"><input id="includeSign" type="checkbox" checked>Include sign-in sheet</label>
+<div class="cols3"><div><label for="attendance">Attendance (after the study)</label><input id="attendance" type="number" min="0" max="300" inputmode="numeric" placeholder="How many came?"></div></div>
+<p class="notice ok" id="printEstimate"></p>
+<div class="actions"><button id="printAll">Print complete packet</button><button class="secondary" id="printInstructor">Instructor only</button><button class="secondary" id="printStudent">Students only</button><button class="secondary" id="printSign">Sign-in only</button></div>
+<p class="tiny muted">Page counts assume typical length. A very long passage or many questions can add a page; print preview shows the exact count. Choose two-sided printing in the print dialog.</p>
+</section>
+
+<section class="panel"><h2>Lesson library and settings</h2>
+<p class="muted">Lessons stay on this computer. Export a backup now and then in case browser data is cleared.</p>
+<div class="row"><div class="grow"><label for="savedLessons">Prepared lessons</label><select id="savedLessons"><option value="">No lessons yet</option></select></div>
+<button id="deleteLesson" class="danger">Delete lesson</button><button id="exportBackup" class="secondary">Export backup</button>
+<label class="btn secondary" style="margin:0">Import backup<input type="file" id="importBackup" accept="application/json" hidden></label></div>
+<details><summary>Monthly attendance report</summary>
+<p class="muted tiny">Uses the study date and attendance saved with each lesson. Blank rows let you add studies by hand.</p>
+<div class="row"><div class="grow"><label for="reportMonth">Month</label><input id="reportMonth" type="month"></div><button id="printReport">Print attendance report</button></div>
+<p id="attendSummary" class="status"></p></details>
+<details><summary>Facilitator and location</summary><div class="cols3">
+<div><label for="facilitator">Facilitator name</label><input id="facilitator"></div>
+<div><label for="location">Location</label><input id="location"></div>
+<div><label for="studyDay">Usual study day</label><select id="studyDay"></select></div></div></details>
+<p id="libStatus" class="status"></p>
+</section>
+</main><div id="printRoot"></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CHANNEL='UCK8z02w6Gu0lTbbB4Cxi7Hg', FEED='https://www.youtube.com/feeds/videos.xml?channel_id='+CHANNEL, STORAGE='veterans-home-bible-study-v2';
+const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const SEG_NAMES=['Welcome and opening prayer','Introduce the sermon','Read and explore Scripture','Guided group discussion','Personal application','Closing prayer'];
+const PLANS={30:[3,3,7,10,5,2],45:[5,5,10,15,7,3],60:[5,7,13,22,9,4]};
+const dur=l=>PLANS[l&&l.duration]?+l.duration:45;
+const plan=l=>PLANS[dur(l)];
+const ranges=l=>{let a=0;return plan(l).map(m=>{const r=a+'-'+(a+m)+' min';a+=m;return r})};
+let db={sermons:[],lessons:{},transcripts:{},instructorCount:1,studentCount:20,includeSign:true,largePrint:true,selected:'',hideShorts:true,
+ settings:{facilitator:'Heather',location:'Veterans Home of California - Redding',studyDay:1}};
+try{const d=JSON.parse(localStorage.getItem(STORAGE));if(d&&typeof d==='object')db={...db,...d,settings:{...db.settings,...(d.settings||{})}}}catch(e){}
+for(const l of Object.values(db.lessons||{})){if(l.scripture==='Not verified from sermon listing'||/^No explicit Scripture/.test(l.scripture||''))l.scripture='';if(/^Explore the selected sermon/.test(l.takeaway||''))l.takeaway='';if(l.chkSermon===undefined){l.chkSermon=false;l.chkScripture=false}}
+let saveTimer;
+function save(){try{localStorage.setItem(STORAGE,JSON.stringify(db))}catch(e){$('libStatus').textContent='Browser storage is full or unavailable. Export a backup.'}}
+function saveSoon(){clearTimeout(saveTimer);saveTimer=setTimeout(save,300)}
+const cur=()=>db.sermons.find(s=>s.id===db.selected), L=()=>db.lessons[db.selected];
+const verified=l=>!!(l&&l.chkSermon&&l.chkScripture);
+
+/* ---------- Scripture reference detection ---------- */
+const BOOKS=['Genesis','Exodus','Leviticus','Numbers','Deuteronomy','Joshua','Judges','Ruth','1 Samuel','2 Samuel','1 Kings','2 Kings','1 Chronicles','2 Chronicles','Ezra','Nehemiah','Esther','Job','Psalms?','Proverbs','Ecclesiastes','Song of Solomon','Song of Songs','Isaiah','Jeremiah','Lamentations','Ezekiel','Daniel','Hosea','Joel','Amos','Obadiah','Jonah','Micah','Nahum','Habakkuk','Zephaniah','Haggai','Zechariah','Malachi','Matthew','Mark','Luke','John','Acts','Romans','1 Corinthians','2 Corinthians','Galatians','Ephesians','Philippians','Colossians','1 Thessalonians','2 Thessalonians','1 Timothy','2 Timothy','Titus','Philemon','Hebrews','James','1 Peter','2 Peter','1 John','2 John','3 John','Jude','Revelation'];
+const bookAlt=BOOKS.map(b=>b.replace(/^([123]) /,'(?:$1|I{1,3}|First|Second|Third)\\s*')).sort((a,b)=>b.length-a.length).join('|');
+const REF_RE=new RegExp('\\b(?:'+bookAlt+')\\s+\\d{1,3}(?::\\d{1,3}(?:\\s*[-\\u2013]\\s*\\d{1,3})?)?','gi');
+const REF_TEST=new RegExp(REF_RE.source,'i');
+function findRefs(t){const seen=new Map();for(const m of t.match(REF_RE)||[]){const k=m.replace(/\s+/g,' ').replace('–','-').trim();if(!seen.has(k.toLowerCase()))seen.set(k.toLowerCase(),k)}return [...seen.values()]}
+
+/* ---------- Lesson building ---------- */
+const DEFAULT_NOTES='Open the original sermon and write down: the main Scripture passage, Pastor Bill\'s main point, and one illustration or story worth retelling.';
+function defaultQuestions(){return ['What stands out to you in this passage, and why?','What does the passage actually say? Who is speaking, and to whom?','What does this passage teach us about God?','How could this encourage someone who is having a hard week?','What is one practical way to live this out in the coming days?']}
+function buildGeneral(s){return {id:s.id,title:s.title,date:s.date,url:s.url,scripture:'',passage:'',translation:'web',
+ takeaway:'',notes:DEFAULT_NOTES,
+ questions:defaultQuestions(),prayer:'Lord, thank You for each person gathered here. Give us wisdom as we read Your Word, kindness toward one another, and courage to live out what we learn this week. Amen.',
+ sourceType:'title only',chkSermon:false,chkScripture:false,duration:db.lastDuration||45}}
+function parseFeed(xml){const doc=new DOMParser().parseFromString(xml,'application/xml');if(doc.querySelector('parsererror'))throw Error('Invalid XML');
+ return [...doc.getElementsByTagName('entry')].map(e=>{const v=n=>e.getElementsByTagName(n)[0]?.textContent?.trim()||'';const id=v('yt:videoId')||v('videoId')||v('id').split(':').pop();
+ return {id,title:v('title'),date:v('published').slice(0,10),url:'https://www.youtube.com/watch?v='+encodeURIComponent(id)}}).filter(x=>x.id&&x.title)}
+function ytId(s){const m=String(s||'').match(/(?:v=|youtu\.be\/|\/shorts\/|video:)([\w-]{11})/);return m?m[1]:''}
+async function refresh(){const st=$('feedStatus');st.textContent='Checking the Pathway sermon feed...';$('refresh').disabled=true;
+ const tries=[['xml','https://api.allorigins.win/raw?url='+encodeURIComponent(FEED)],['xml','https://corsproxy.io/?url='+encodeURIComponent(FEED)],['json','https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(FEED)]];
+ let found=[];for(const [kind,u] of tries){try{const r=await fetch(u,{signal:AbortSignal.timeout(9000)});if(!r.ok)throw 0;const raw=await r.text();
+  found=kind==='xml'?parseFeed(raw):(JSON.parse(raw).items||[]).map(v=>{const id=ytId(v.guid)||ytId(v.link);return {id,title:v.title,date:(v.pubDate||'').slice(0,10),url:v.link}}).filter(v=>v.id&&v.title);
+  if(found.length)break}catch(e){}}
+ if(found.length){const keep=db.sermons.filter(s=>s.manual||!found.some(f=>f.id===s.id));db.sermons=[...found,...keep].sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+  st.textContent='Sermon list updated '+new Date().toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+'. Confirm the video you pick is a Sunday sermon.';save()}
+ else st.textContent=db.sermons.length?'Live feed unavailable right now. Showing sermons loaded earlier.':'Live feed unavailable. Use "Add a sermon by hand" below.';
+ renderSelect();$('refresh').disabled=false}
+function isShort(s){return /#shorts?\b/i.test(s.title)||s.title.trim().split(/\s+/).length<3&&!s.manual}
+function renderSelect(){const el=$('sermons'),q=$('filter').value.trim().toLowerCase();
+ let list=db.sermons.filter(s=>!(db.hideShorts&&isShort(s))&&(!q||s.title.toLowerCase().includes(q)));
+ if(db.selected&&!list.some(s=>s.id===db.selected)){const s=cur();if(s)list.unshift(s)}
+ el.innerHTML='<option value="">'+(list.length?'Choose a sermon...':'No sermons to show')+'</option>'+list.map(s=>'<option value="'+esc(s.id)+'">'+esc((s.date||'no date')+' | '+s.title)+(db.lessons[s.id]?' ✓':'')+'</option>').join('');
+ el.value=db.selected||'';renderSaved()}
+function selectSermon(id,scroll){db.selected=id;const s=cur();
+ if(!s){$('lessonPreview').innerHTML='';$('editor').hidden=true;$('lessonTools').hidden=true;$('previewHead').hidden=true;$('lessonStatus').className='notice';$('lessonStatus').textContent='Choose a sermon above to prepare a study.';$('sourceLink').disabled=true;$('sourceBadge').textContent='Source not selected';$('attendance').value='';$('studyDate').value=nextStudyDate();save();return}
+ if(!db.lessons[id])db.lessons[id]=buildGeneral(s);fillEditor();renderLesson();save();renderSaved();
+ if(scroll)requestAnimationFrame(()=>$('lessonStatus').scrollIntoView({behavior:'smooth',block:'start'}))}
+const FIELDS=['scripture','passage','takeaway','notes','prayer','translation'];
+function fillEditor(){const l=L();if(!l)return;$('lessonTools').hidden=false;$('previewHead').hidden=false;setEditorOpen(!!db.editorOpen);renderDur();
+ for(const k of FIELDS)$(k).value=l[k]||(k==='translation'?'web':'');$('questions').value=(l.questions||[]).join('\n');
+ $('chkSermon').checked=!!l.chkSermon;$('chkScripture').checked=!!l.chkScripture;$('transcript').value=db.transcripts[db.selected]||'';$('passageStatus').textContent='';$('studyDate').value=l.studyDate||nextStudyDate();$('attendance').value=Number.isFinite(l.attendance)?l.attendance:''}
+function readEditor(){const l=L();if(!l)return;for(const k of FIELDS)l[k]=$(k).value.trim();
+ l.questions=$('questions').value.split('\n').map(x=>x.trim()).filter(Boolean);l.chkSermon=$('chkSermon').checked;l.chkScripture=$('chkScripture').checked;renderLesson();saveSoon()}
+
+async function fetchPassage(){const l=L();if(!l)return;const ref=$('scripture').value.trim(),tr=$('translation').value,st=$('passageStatus');
+ if(!ref){st.textContent='Enter a Scripture reference first.';return}if(tr==='custom'){st.textContent='Paste your translation\'s text into the box below.';return}
+ const refs=ref.split(/\s*;\s*/).filter(Boolean).slice(0,4);st.textContent='Looking up '+refs.join('; ')+'...';$('fetchPassage').disabled=true;
+ const out=[];let failed=[];
+ for(const r of refs){try{const res=await fetch('https://bible-api.com/'+encodeURIComponent(r)+'?translation='+tr,{signal:AbortSignal.timeout(9000)});if(!res.ok)throw 0;const j=await res.json();
+  if(!j.verses||!j.verses.length)throw 0;const multi=new Set(j.verses.map(v=>v.chapter)).size>1;
+  out.push(j.reference+'\n'+j.verses.map(v=>(multi?v.chapter+':':'')+v.verse+' '+v.text.replace(/\s+/g,' ').trim()).join(' '))}catch(e){failed.push(r)}}
+ $('fetchPassage').disabled=false;
+ if(out.length){$('passage').value=out.join('\n\n')+'\n('+(tr==='kjv'?'King James Version':'World English Bible')+', public domain)';readEditor()}
+ st.textContent=failed.length?(out.length?'Loaded some passages. Could not find: ':'Could not load: ')+failed.join('; ')+'. Check the spelling, or paste the text yourself.':'Passage loaded. Read it over before printing.'}
+
+function applyTranscript(){const s=cur();if(!s)return alert('Choose a sermon first.');const raw=$('transcript').value.trim();
+ if(raw.length<250)return alert('Please paste a longer excerpt of the sermon (at least a few paragraphs).');{const l0=L();const edited=l0&&((l0.notes&&l0.notes!==DEFAULT_NOTES)||JSON.stringify(l0.questions||[])!==JSON.stringify(defaultQuestions()));
+ if(edited&&!confirm('This replaces the teaching notes and discussion questions you have now. Your takeaway, passage text and prayer stay. Continue?'))return}db.transcripts[s.id]=raw;
+ const text=raw.replace(/\[[^\]]*\]/g,' ').replace(/^\s*\d{1,2}:\d{2}(?::\d{2})?\s*$/gm,' ').replace(/\s+/g,' ');
+ const refs=findRefs(text);
+ const sentences=(text.match(/[^.!?]+[.!?]+/g)||[]).map(x=>x.trim()).filter(x=>x.length>50&&x.length<320);
+ const KEY=/\b(God|Jesus|Christ|Lord|Spirit|grace|faith|love|hope|forgive|pray|cross|scripture|gospel)\b/i;
+ const scored=sentences.map((x,i)=>({x,i,sc:(KEY.test(x)?2:0)+(REF_TEST.test(x)?3:0)+(/\b(you|we|us)\b/i.test(x)?1:0)}));
+ const top=[...scored].sort((a,b)=>b.sc-a.sc).slice(0,7).sort((a,b)=>a.i-b.i).map(o=>o.x);
+ const l=L();if(refs.length)l.scripture=refs.slice(0,4).join('; ');
+ l.notes='Key lines pulled from the supplied sermon text (check context before quoting):\n'+top.map((x,i)=>(i+1)+'. '+x).join('\n');
+ if(!l.takeaway)l.takeaway='';
+ l.questions=['Which part of Pastor Bill\'s message stood out to you?','Read the passage again. How does it connect to the main point?','What does this teach us about who God is?','What questions does this raise for you?','What is one thing you want to remember or practice this week?'];
+ l.sourceType='sermon text supplied';l.chkSermon=false;l.chkScripture=false;
+ $('transcriptStatus').textContent=(refs.length?'Found Scripture: '+refs.slice(0,4).join('; ')+'. ':'No Scripture references found; add them by hand. ')+'Write the takeaway in your own words, then review.';
+ fillEditor();renderLesson();save()}
+
+function sectionText(l){const ref=l.scripture||'[add Scripture reference]';return [
+ 'Welcome everyone by name if you can. Make it clear no one has to speak. Open with a short prayer.',
+ 'Introduce "'+l.title+'." Share the main takeaway in your own words and invite one first impression.',
+ 'Read '+ref+' aloud slowly (or invite a volunteer). Ask what the passage says, who is speaking, and what was happening at the time.',
+ 'Work through the discussion questions. Allow silence. Listen more than you talk, and do not press anyone to share personal experiences.',
+ 'Ask each person to consider one practical act of faith, kindness, or encouragement for the coming week.',
+ 'Summarize the takeaway and close with the prayer. Thank everyone for coming.']}
+function renderLesson(){const l=L(),s=cur();if(!l||!s)return;const link=$('sourceLink');link.disabled=!s.url;link.onclick=()=>window.open(s.url,'_blank','noopener');
+ const v=verified(l),titleOnly=l.sourceType==='title only',sb=l.sourceType==='standby';$('chkSermonText').textContent=sb?'I read through this standby lesson and its notes':'I listened to or read the original sermon';$('sourceBadge').textContent=v?'Reviewed':sb?'Draft: standby lesson':titleOnly?'Draft: title only':'Draft: needs review';$('sourceBadge').className='pill'+(v?'':' warn');
+ $('lessonStatus').className='notice'+(v?' ok':'');
+ $('lessonStatus').textContent=v?'Reviewed and ready to print.':sb?'Standby lesson. Read the passage and notes, adjust anything you like, then check the two boxes.':titleOnly?'Draft built from the sermon title only. Open the sermon, add the Scripture and takeaway below, then check the two boxes.':'Draft built from your pasted text. Review the Scripture, write the takeaway, then check the two boxes.';
+ const t=sectionText(l);$('lessonPreview').innerHTML='<p class="muted"><b>'+esc(l.title)+'</b> • '+esc(l.date)+' • '+dur(l)+' minutes • '+esc(l.scripture||'Scripture not set')+'</p>'+
+ (l.takeaway?'<p><strong>Takeaway:</strong> '+esc(l.takeaway)+'</p>':'<p class="notice">Add a main takeaway above.</p>')+
+ SEG_NAMES.map((name,i)=>'<div class="lesson"><span class="timing">'+ranges(l)[i]+'</span><h3>'+esc(name)+'</h3><p>'+esc(t[i])+'</p>'+
+ (i===2&&l.passage?'<div class="passage">'+esc(l.passage)+'</div>':'')+(i===2&&l.notes?'<p><strong>Teaching notes:</strong><br>'+esc(l.notes).replace(/\n/g,'<br>')+'</p>':'')+
+ (i===3?'<ol>'+l.questions.map(q=>'<li>'+esc(q)+'</li>').join('')+'</ol>':'')+(i===5?'<p><i>'+esc(l.prayer)+'</i></p>':'')+'</div>').join('');updateEstimate()}
+
+/* ---------- Print pages ---------- */
+function page(title,body,n,total,l,large){const set=db.settings;return '<article class="print-page'+(large?' large':'')+'"><div class="meta">BIBLE STUDY HUB | HONOR • COURAGE • COMMITMENT'+(l&&!verified(l)?' &nbsp;<span class="draft">DRAFT</span>':'')+'</div><h1>'+esc(title)+'</h1>'+body+
+ '<p class="meta" style="margin-top:14px">'+esc(set.location)+' | '+esc(set.facilitator)+(total>1?' | Page '+n+' of '+total:'')+'</p></article>'}
+function head(l){return '<p class="meta"><b>'+esc(l.title)+'</b> | '+esc(l.date)+' | '+dur(l)+' minutes</p><p><b>Scripture:</b> '+esc(l.scripture||'________________')+'</p>'+(l.takeaway?'<p><b>Takeaway:</b> '+esc(l.takeaway)+'</p>':'')}
+const lines=n=>'<div class="line"></div>'.repeat(n);
+function instructorPages(l,large){const t=sectionText(l),T=3;return [
+ page('Instructor Guide',head(l)+'<h2>Session plan</h2>'+SEG_NAMES.map((name,i)=>'<p><b>'+ranges(l)[i]+': '+esc(name)+'.</b> '+esc(t[i])+'</p>').join('')+
+  '<h2>Facilitator reminders</h2><ul><li>Many residents served in combat. Do not ask about combat, trauma, or loss unless someone brings it up.</li><li>If someone shares something heavy, listen, thank them, and follow up privately with staff if you are concerned.</li><li>Speak clearly and face the group; some residents have hearing loss.</li></ul>',1,T,l,large),
+ page('Scripture and Teaching Notes',head(l)+(l.passage?'<h2>Passage</h2><p class="ptext">'+esc(l.passage)+'</p>':'')+'<h2>Teaching notes</h2><p>'+(esc(l.notes).replace(/\n/g,'<br>')||lines(6))+'</p><p class="meta">Do not present pulled lines as direct quotes from Pastor Bill unless you have checked them against the sermon.</p>',2,T,l,large),
+ page('Discussion and Closing',head(l)+'<h2>Discussion questions ('+plan(l)[3]+' minutes)</h2><ol>'+l.questions.map(q=>'<li>'+esc(q)+'<br><i class="meta">Follow-up: What in the passage leads you to that answer?</i></li>').join('')+'</ol>'+
+  '<h2>Personal application ('+plan(l)[4]+' minutes)</h2><p>Ask: What is one thing from today you want to remember or practice this week?</p><h2>Closing prayer ('+plan(l)[5]+' minutes)</h2><p><i>'+esc(l.prayer)+'</i></p>',3,T,l,large)]}
+function studentPages(l,large){const q=l.questions,split=large?3:Math.min(3,q.length);const pages=[];
+ const p1=head(l)+'<h2>Read the Scripture</h2>'+(l.passage?'<p class="ptext">'+esc(l.passage)+'</p>':'<p>'+esc(l.scripture||'________________')+'</p>')+'<p>Listen for what the passage says about God, about our neighbors, and about how we live.</p>';
+ const qList=(arr,start)=>'<ol start="'+start+'">'+arr.map(x=>'<li>'+esc(x)+lines(2)+'</li>').join('')+'</ol>';
+ const close='<h2>One thing I want to remember</h2>'+lines(2)+'<h2>Closing prayer</h2><p><i>'+esc(l.prayer)+'</i></p>';
+ if(large||l.passage){pages.push(['Bible Study',p1]);pages.push(['Discussion',qList(q.slice(0,split),1)+(large?'':qList(q.slice(split),split+1)+close)]);if(large)pages.push(['Reflection and Prayer',(q.length>split?qList(q.slice(split),split+1):'')+close])}
+ else{pages.push(['Bible Study',p1+'<h2>Discussion questions</h2>'+qList(q.slice(0,split),1)]);pages.push(['Reflection and Prayer',(q.length>split?qList(q.slice(split),split+1):'')+close])}
+ return pages.map(([t,b],i)=>page(t,b,i+1,pages.length,l,large))}
+const isoDate=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+function nextStudyDate(){const d=new Date(),want=+db.settings.studyDay;d.setDate(d.getDate()+((want-d.getDay()+7)%7));return isoDate(d)}
+function signPage(){const v=$('studyDate').value||nextStudyDate(),d=new Date(v+'T12:00').toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'}),l=L();
+ return page('Bible Study Sign-In','<p><b>Date:</b> '+esc(d)+'</p>'+(l?'<p><b>Study:</b> '+esc(l.title)+'</p>':'')+'<p class="meta">Signing in is voluntary.</p><table><thead><tr><th style="width:44px">#</th><th>Name</th><th style="width:34%">Branch of service (optional)</th></tr></thead><tbody>'+
+ Array.from({length:22},(_,i)=>'<tr><td>'+(i+1)+'</td><td style="height:30px"></td><td></td></tr>').join('')+'</tbody></table>',1,1,null)}
+function copies(){const n=(id,max)=>Math.max(0,Math.min(max,parseInt($(id).value,10)||0));return {i:n('instructorCount',10),s:n('studentCount',40),sign:$('includeSign').checked,large:$('largePrint').checked,li:$('largeInstructor').checked}}
+function updateEstimate(){const c=copies(),l=L()||{questions:defaultQuestions(),passage:''},ip=c.li?4:3,sp=studentPages({...buildGeneral({}),...l},c.large).length,tot=ip*c.i+sp*c.s+(c.sign?1:0);
+ $('printEstimate').textContent='Instructor: '+ip+' pages × '+c.i+' = '+ip*c.i+'. Students: '+sp+' pages × '+c.s+' = '+sp*c.s+'. Sign-in: '+(c.sign?1:0)+'. Total: about '+tot+' page sides ('+Math.ceil(tot/2)+' sheets if printed two-sided).'}
+function printMode(mode){const l=L(),c=copies();if(!l&&mode!=='sign')return alert('Choose a sermon first.');
+ if(l&&mode!=='sign'&&!verified(l)&&!confirm('This lesson has not been marked as reviewed, so pages will show a DRAFT mark. Print anyway?'))return;
+ if(l&&!l.studyDate&&$('studyDate').value){l.studyDate=$('studyDate').value;save()}let html='';if(mode==='all'||mode==='instructor'){const ip=instructorPages(l,c.li).join('');for(let i=0;i<c.i;i++)html+=ip}
+ if(mode==='all'||mode==='student'){const sp=studentPages(l,c.large).join('');for(let i=0;i<c.s;i++)html+=sp}
+ if(mode==='sign'||(mode==='all'&&c.sign))html+=signPage();if(!html)return alert('Nothing to print. Check the copy counts.');$('printRoot').innerHTML=html;window.print()}
+
+/* ---------- Standby lessons ---------- */
+const STANDBY=[
+{k:'courage',t:'Be Strong and Courageous',r:'Joshua 1:1-9',a:'God does not send His people anywhere He will not go with them. Courage comes from His presence, not our own strength.'},
+{k:'shepherd',t:'The Lord Is My Shepherd',r:'Psalm 23',a:'In every season, including the dark valleys, the Lord leads, provides, and stays close.'},
+{k:'refuge46',t:'God Is Our Refuge',r:'Psalm 46',a:'When everything shakes, God is our refuge and strength. We can be still and know that He is God.'},
+{k:'fortress',t:'Under His Wings',r:'Psalm 91',a:'Those who trust God can rest in His protection, even when danger is real.'},
+{k:'strength',t:'Strength for the Weary',r:'Isaiah 40:28-31',a:'God never grows tired, and He renews the strength of those who wait on Him.'},
+{k:'rest',t:'Come to Me and Rest',r:'Matthew 11:28-30',a:'Jesus invites the tired and burdened to find rest in Him.'},
+{k:'love',t:'Greater Love',r:'John 15:9-17',a:'Jesus calls us friends and showed the greatest love by laying down His life. We are called to love one another the same way.'},
+{k:'nothing',t:'Nothing Can Separate Us',r:'Romans 8:31-39',a:'No hardship, danger, or loss can separate us from the love of God in Christ.'},
+{k:'armor',t:'The Armor of God',r:'Ephesians 6:10-18',a:'Our real battle is spiritual, and God equips us with truth, righteousness, faith, prayer, and His Word.'},
+{k:'peace',t:'Peace That Guards the Heart',r:'Philippians 4:4-9',a:'Prayer with thanksgiving brings God\'s peace, which guards our hearts and minds.'},
+{k:'mercies',t:'New Every Morning',r:'Lamentations 3:19-26',a:'Even after loss, God\'s mercies are new every morning. Our hope rests on His faithfulness.'},
+{k:'race',t:'Finishing the Race',r:'2 Timothy 4:6-8',a:'Faithfulness to the end matters, and God rewards those who keep the faith.'}];
+const STANDBY_NOTES='Standby lesson. Read the passage twice before the study. Pick one point you want the group to leave with, and one short story or example from your own life that fits it.';
+function useStandby(){const sb=STANDBY.find(x=>x.k===$('standbyPick').value);if(!sb)return;const id='standby-'+sb.k;
+ if(!db.sermons.some(s=>s.id===id))db.sermons.unshift({id,title:sb.t,date:isoDate(new Date()),url:'',manual:true,standby:true});
+ const fresh=!db.lessons[id];selectSermon(id,true);
+ if(fresh){Object.assign(L(),{scripture:sb.r,takeaway:sb.a,notes:STANDBY_NOTES,sourceType:'standby'});fillEditor();renderLesson();save();fetchPassage()}
+ renderSelect()}
+
+/* ---------- Backup reminder ---------- */
+const DAY=864e5;
+function checkBackup(){const n=Object.keys(db.lessons||{}).length,now=Date.now(),last=db.lastBackup||0,due=n>0&&now-last>30*DAY&&now>(db.backupSnooze||0);
+ $('backupNag').hidden=!due;if(due)$('backupNagText').textContent=(last?'Your last backup was '+Math.floor((now-last)/DAY)+' days ago.':'You have not exported a backup yet.')+' '+n+' lesson'+(n===1?' is':'s are')+' saved only in this browser.'}
+
+/* ---------- Attendance ---------- */
+const hasAtt=l=>Number.isFinite(l.attendance);
+function monthLessons(m){return Object.values(db.lessons).filter(l=>(l.studyDate||'').slice(0,7)===m).sort((a,b)=>a.studyDate.localeCompare(b.studyDate))}
+function monthLabel(m){return new Date(m+'-15T12:00').toLocaleDateString('en-US',{month:'long',year:'numeric'})}
+function monthStats(m){const ls=monthLessons(m),c=ls.filter(hasAtt),tot=c.reduce((a,l)=>a+l.attendance,0);return {ls,c,tot,avg:c.length?(tot/c.length).toFixed(1):''}}
+function renderAttendSummary(){const m=$('reportMonth').value;if(!m){$('attendSummary').textContent='';return}const s=monthStats(m);
+ $('attendSummary').textContent=monthLabel(m)+': '+s.ls.length+' stud'+(s.ls.length===1?'y':'ies')+' on record'+(s.c.length?', '+s.tot+' total attendance, average '+s.avg+' per study':'')+'.'}
+function reportPage(m){const s=monthStats(m),blank=Math.max(4,10-s.ls.length),fd=d=>new Date(d+'T12:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+ return page('Monthly Attendance','<p><b>Month:</b> '+esc(monthLabel(m))+'</p><table><thead><tr><th style="width:20%">Date</th><th>Study</th><th style="width:24%">Scripture</th><th style="width:15%">Attendance</th></tr></thead><tbody>'+
+ s.ls.map(l=>'<tr><td>'+esc(fd(l.studyDate))+'</td><td>'+esc(l.title)+'</td><td>'+esc(l.scripture)+'</td><td>'+(hasAtt(l)?l.attendance:'')+'</td></tr>').join('')+
+ Array.from({length:blank},()=>'<tr><td style="height:30px"></td><td></td><td></td><td></td></tr>').join('')+'</tbody></table>'+
+ '<h2>Totals</h2><p><b>From saved lessons:</b> '+s.ls.length+' stud'+(s.ls.length===1?'y':'ies')+(s.c.length?', '+s.tot+' attended, average '+s.avg:'')+'</p><p><b>Final count with hand entries:</b> studies ______ &nbsp; attended ______ &nbsp; average ______</p>'+
+ '<h2>Notes for chaplain or activities staff</h2>'+lines(4),1,1,null)}
+
+/* ---------- Library and settings ---------- */
+function renderSaved(){const sel=$('savedLessons'),items=Object.values(db.lessons).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+ sel.innerHTML='<option value="">'+(items.length?'Choose a lesson...':'No lessons yet')+'</option>'+items.map(l=>'<option value="'+esc(l.id)+'">'+esc((l.date||'')+' | '+l.title+(verified(l)?' (reviewed)':' (draft)'))+'</option>').join('');sel.value=db.lessons[db.selected]?db.selected:''}
+function renderSettings(){const s=db.settings;$('facilitator').value=s.facilitator;$('location').value=s.location;$('studyDay').innerHTML=DAYS.map((d,i)=>'<option value="'+i+'">'+d+'</option>').join('');$('studyDay').value=s.studyDay;
+ $('hdrMeta').textContent=s.location+' | Facilitator: '+s.facilitator}
+function download(name,contents){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([contents],{type:'application/json'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+
+$('manualAdd').onclick=()=>{const title=$('manualTitle').value.trim(),date=$('manualDate').value,url=$('manualUrl').value.trim();if(!title)return alert('Enter the sermon title.');
+ if(url&&!/^https:\/\//i.test(url))return alert('Use a link that starts with https://');const id='manual-'+Date.now();
+ db.sermons.unshift({id,title,date,url:url||'https://www.youtube.com/channel/'+CHANNEL,manual:true});$('manualTitle').value=$('manualUrl').value='';selectSermon(id,true);renderSelect()};
+$('sermons').onchange=e=>selectSermon(e.target.value,true);$('refresh').onclick=refresh;$('filter').oninput=renderSelect;
+$('hideShorts').checked=db.hideShorts!==false;$('hideShorts').onchange=e=>{db.hideShorts=e.target.checked;save();renderSelect()};
+$('applyTranscript').onclick=applyTranscript;$('clearTranscript').onclick=()=>{$('transcript').value='';if(db.selected)delete db.transcripts[db.selected];save();$('transcriptStatus').textContent='Transcript cleared. Lesson unchanged.'};
+for(const id of [...FIELDS,'questions','chkSermon','chkScripture'])$(id).addEventListener(id.startsWith('chk')||id==='translation'?'change':'input',readEditor);
+$('fetchPassage').onclick=fetchPassage;
+function setEditorOpen(o){$('editor').hidden=!o;$('editToggle').setAttribute('aria-expanded',o);$('editToggle').firstElementChild.textContent=o?'Hide lesson editor':'Review and adjust lesson content'}
+$('editToggle').onclick=()=>{db.editorOpen=$('editor').hidden;setEditorOpen(db.editorOpen);saveSoon()};
+function renderDur(){const d=dur(L());$('durTitle').textContent=d;document.querySelectorAll('[data-dur]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.dur===d))}
+document.querySelectorAll('[data-dur]').forEach(b=>b.onclick=()=>{const l=L();if(!l)return;l.duration=+b.dataset.dur;db.lastDuration=l.duration;renderDur();renderLesson();save()});
+$('printAll').onclick=()=>printMode('all');$('printInstructor').onclick=()=>printMode('instructor');$('printStudent').onclick=()=>printMode('student');$('printSign').onclick=()=>printMode('sign');
+for(const id of ['instructorCount','studentCount','includeSign','largePrint','largeInstructor'])$(id).addEventListener('input',()=>{const c=copies();db.instructorCount=c.i;db.studentCount=c.s;db.includeSign=c.sign;db.largePrint=c.large;db.largeInstructor=c.li;saveSoon();updateEstimate()});
+$('savedLessons').onchange=e=>{const id=e.target.value;if(!id)return;const l=db.lessons[id];if(!db.sermons.some(s=>s.id===id))db.sermons.push({id:l.id,title:l.title,date:l.date,url:l.url,manual:true});selectSermon(id,true);renderSelect()};
+$('deleteLesson').onclick=()=>{const id=$('savedLessons').value;if(!id)return alert('Choose a lesson to delete.');if(!confirm('Delete "'+db.lessons[id].title+'" from this computer? This cannot be undone unless you have a backup.'))return;
+ delete db.lessons[id];delete db.transcripts[id];if(db.selected===id)selectSermon('');save();renderSelect();$('libStatus').textContent='Lesson deleted.';checkBackup();renderAttendSummary()};
+$('exportBackup').onclick=()=>{db.lastBackup=Date.now();save();download('bible-study-hub-backup-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(db,null,2));$('libStatus').textContent='Backup downloaded.';checkBackup()};
+$('importBackup').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!d||!Array.isArray(d.sermons)||typeof d.lessons!=='object')throw 0;
+ if(!confirm('Replace the lessons on this computer with this backup?'))return;db={...db,...d,settings:{...db.settings,...(d.settings||{})}};save();renderSettings();renderSelect();selectSermon(db.selected);$('libStatus').textContent='Backup imported.';checkBackup();renderAttendSummary()}catch(err){alert('This is not a valid Bible Study backup file.')}e.target.value=''};
+for(const k of ['facilitator','location','studyDay'])$(k).addEventListener('input',()=>{db.settings[k]=k==='studyDay'?+$(k).value:$(k).value.trim();$('hdrMeta').textContent=db.settings.location+' | Facilitator: '+db.settings.facilitator;if(k==='studyDay'&&!(L()&&L().studyDate))$('studyDate').value=nextStudyDate();saveSoon()});
+
+$('instructorCount').value=db.instructorCount??1;$('studentCount').value=db.studentCount??20;$('includeSign').checked=db.includeSign!==false;$('largePrint').checked=db.largePrint!==false;
+$('standbyPick').innerHTML=STANDBY.map(x=>'<option value="'+x.k+'">'+esc(x.t+' ('+x.r+')')+'</option>').join('');$('standbyUse').onclick=useStandby;
+$('nagExport').onclick=()=>$('exportBackup').click();$('nagLater').onclick=()=>{db.backupSnooze=Date.now()+7*DAY;save();checkBackup()};
+$('studyDate').addEventListener('change',()=>{const l=L();if(l){l.studyDate=$('studyDate').value;save();renderAttendSummary()}});
+$('attendance').addEventListener('input',()=>{const l=L();if(!l)return;const v=parseInt($('attendance').value,10);if(Number.isFinite(v)&&v>=0)l.attendance=v;else delete l.attendance;if(!l.studyDate)l.studyDate=$('studyDate').value;saveSoon();renderAttendSummary()});
+$('reportMonth').value=isoDate(new Date()).slice(0,7);$('reportMonth').addEventListener('input',renderAttendSummary);
+$('printReport').onclick=()=>{const m=$('reportMonth').value;if(!m)return alert('Choose a month.');$('printRoot').innerHTML=reportPage(m);window.print()};
+$('largeInstructor').checked=!!db.largeInstructor;
+renderSettings();$('studyDate').value=nextStudyDate();renderSelect();if(db.selected)selectSermon(db.selected);updateEstimate();checkBackup();renderAttendSummary();refresh();
+</script></body></html>
